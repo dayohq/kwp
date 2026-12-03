@@ -2,6 +2,8 @@
 
 These are future design tasks, not implemented capabilities.
 
+Packet 7 provisioning must keep account, category, ledger and future counterparty records isolated by owner and must avoid duplicate creation on retries. See [ADR 0009](decisions/0009-packet-7-catalogues-and-provisioning.md). Before counterparty search/reporting is implemented, define privacy-safe matching, archive/merge behavior and authorization; do not expose another user's counterparty existence through selector results or duplicate errors. No counterparty storage or security controls are implemented yet.
+
 ## Optional encrypted financial-account identifiers
 
 Packet 6B preserves optional last_four and stores no full financial-account identifier. A full identifier is not required for ledger/accounting correctness or account creation.

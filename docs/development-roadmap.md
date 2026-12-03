@@ -75,6 +75,12 @@ The six core finance models are now implemented in the finance app. [ADR 0007](d
 
 Transaction.Kind also includes the special opening_balance and adjustment kinds for dedicated future workflows. Ordinary Add Transaction choices remain income/expense/transfer. Categories remain income/expense; special events and transfers have no category. [ADR 0008](decisions/0008-opening-balances-and-reconciliation.md) resolves opening/adjustment representation as visible Transactions linked to journals, using distinct equity counter-accounts and separate reporting treatment. No posting, reconciliation, reporting, frontend or provisioning implementation is introduced. Full identifiers remain future encrypted-storage design work in [the security backlog](security-backlog.md).
 
+### Packet status and Packet 7 preparation
+
+Repository evidence confirms implementation through the Packet 6B schema clarification: user/authentication work is staged, and finance models/migrations are present; finance provisioning, posting, APIs and UI are absent. [ADR 0009](decisions/0009-packet-7-catalogues-and-provisioning.md) records Packet 7's proposed catalogue and provisioning decisions, missing liability support, and later architecture dependencies. Its category defaults and several implementation choices require review. Packet 7 implementation has not started; Packet 8 posting implementation has not started.
+
+The repository does not contain the referenced authoritative original 22-packet schedule or its packet titles. This roadmap therefore preserves existing Packet 1–6B/7/8 references and does not invent or renumber packet titles. Restore the original schedule before updating its full status/dependency table.
+
 ## 4. Posting service design
 
 Do not scatter debit/credit logic across serializers and React components. Create a backend finance service that receives validated user intent and posts the corresponding ledger entry inside a database transaction.

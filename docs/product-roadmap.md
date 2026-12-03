@@ -88,7 +88,7 @@ Accessibility rule: touch targets, labels, keyboard navigation, focus states and
 
 ## 4. Accounts and opening balances
 
-Starter accounts should be templates that users activate or rename, not 15 accounts automatically added to every dashboard. All MVP accounts use the user’s single base currency.
+Starter accounts are optional templates users select and rename; they are not automatically added to every dashboard. The Packet 7 proposal for the template groups and account-to-ledger distinction is documented in [ADR 0009](decisions/0009-packet-7-catalogues-and-provisioning.md). Users can create additional accounts without a catalogue limit. All MVP accounts use the user’s single base currency.
 
 | Starter template | Default kind | Purpose |
 | --- | --- | --- |
@@ -107,6 +107,12 @@ Starter accounts should be templates that users activate or rename, not 15 accou
 | Office Cash | Cash | Cash kept at work |
 | Travel Cash | Cash | Cash separated for travel |
 | Emergency Cash | Cash | Physical emergency reserve |
+
+The table above is the original roadmap catalogue. ADR 0009 proposes a revised, smaller optional catalogue using the requested current/checking, savings, cash, wallet and other-bank slots. Reconcile this older list with the Packet 7 proposal during review; do not seed both sets or imply that the legacy table is already implemented.
+
+### Packet 7 catalogues and later finance dependencies
+
+The category hierarchy, system ledger catalogue, liability requirement, provisioning rules and proposal/review status are consolidated in [ADR 0009](decisions/0009-packet-7-catalogues-and-provisioning.md). This roadmap's category examples and ADR 0009's proposed defaults are planning material only; no category seed data or provisioning exists. The same ADR records later dependencies for counterparties, timezone-aware backdating, mixed allocation transactions, loans/liabilities and manual reconciliation. Those dependencies do not expand Packet 7's implementation scope. Existing opening-balance and reconciliation accounting remains governed by [ADR 0008](decisions/0008-opening-balances-and-reconciliation.md).
 
 ### Account fields
 
